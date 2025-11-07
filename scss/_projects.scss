@@ -1,0 +1,314 @@
+// ===========================================
+// PROJECTS SECTION STYLES
+// ===========================================
+
+.projects-section {
+  padding: $spacing-5xl 0;
+  background-color: $white;
+
+  .section-title {
+    text-align: center;
+    margin-bottom: $spacing-4xl;
+
+    h2 {
+      font-size: $font-size-4xl;
+      font-weight: $font-weight-bold;
+      color: $text-dark;
+      margin-bottom: $spacing-md;
+      position: relative;
+
+      &::after {
+        content: '';
+        position: absolute;
+        bottom: -10px;
+        left: 50%;
+        transform: translateX(-50%);
+        width: 60px;
+        height: 4px;
+        background: linear-gradient(90deg, $primary-color, $accent-color);
+        border-radius: $border-radius-sm;
+      }
+
+      @media (max-width: $breakpoint-md) {
+        font-size: $font-size-3xl;
+      }
+    }
+
+    .section-subtitle {
+      font-size: $font-size-lg;
+      color: $medium-gray;
+      max-width: 600px;
+      margin: 0 auto;
+      line-height: 1.6;
+    }
+  }
+
+  .projects-filter {
+    display: flex;
+    justify-content: center;
+    gap: $spacing-md;
+    margin-bottom: $spacing-4xl;
+    flex-wrap: wrap;
+
+    .filter-btn {
+      padding: $spacing-sm $spacing-lg;
+      background-color: transparent;
+      border: 2px solid rgba($primary-color, 0.3);
+      color: $primary-color;
+      border-radius: $border-radius-2xl;
+      font-weight: $font-weight-medium;
+      cursor: pointer;
+      transition: all $transition-fast;
+      text-decoration: none;
+
+      &:hover,
+      &.active {
+        background-color: $primary-color;
+        color: $white;
+        transform: translateY(-2px);
+      }
+    }
+  }
+
+  .projects-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+    gap: $spacing-xl;
+
+    @media (max-width: $breakpoint-sm) {
+      grid-template-columns: 1fr;
+      gap: $spacing-lg;
+    }
+
+    .project-card {
+      background-color: $white;
+      border-radius: $border-radius-xl;
+      overflow: hidden;
+      box-shadow: $shadow-md;
+      transition: all $transition-normal;
+      border: 2px solid transparent;
+      position: relative;
+
+      &:hover {
+        transform: translateY(-10px);
+        box-shadow: $shadow-xl;
+        border-color: rgba($primary-color, 0.2);
+      }
+
+      .project-image {
+        position: relative;
+        overflow: hidden;
+        height: 200px;
+        background: linear-gradient(135deg, $background-neutral, $light-gray);
+
+        img {
+          width: 100%;
+          height: 100%;
+          object-fit: cover;
+          transition: transform $transition-slow;
+        }
+
+        &:hover img {
+          transform: scale(1.1);
+        }
+
+        .project-overlay {
+          position: absolute;
+          top: 0;
+          left: 0;
+          right: 0;
+          bottom: 0;
+          background: linear-gradient(135deg, rgba($primary-color, 0.8), rgba($accent-color, 0.8));
+          opacity: 0;
+          transition: opacity $transition-normal;
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          gap: $spacing-md;
+
+          .overlay-btn {
+            padding: $spacing-sm $spacing-lg;
+            background-color: $white;
+            color: $primary-color;
+            border: none;
+            border-radius: $border-radius-lg;
+            font-weight: $font-weight-semibold;
+            text-decoration: none;
+            transition: all $transition-fast;
+            display: inline-flex;
+            align-items: center;
+            gap: $spacing-xs;
+
+            &:hover {
+              background-color: $primary-color;
+              color: $white;
+              transform: translateY(-2px);
+            }
+          }
+        }
+
+        &:hover .project-overlay {
+          opacity: 1;
+        }
+
+        .project-status {
+          position: absolute;
+          top: $spacing-md;
+          right: $spacing-md;
+          padding: $spacing-xs $spacing-sm;
+          border-radius: $border-radius-2xl;
+          font-size: $font-size-sm;
+          font-weight: $font-weight-semibold;
+
+          &.status-completed {
+            background-color: rgba($accent-color, 0.9);
+            color: $white;
+          }
+
+          &.status-in-progress {
+            background-color: rgba(#F59E0B, 0.9);
+            color: $white;
+          }
+
+          &.status-planned {
+            background-color: rgba($medium-gray, 0.9);
+            color: $white;
+          }
+        }
+      }
+
+      .project-content {
+        padding: $spacing-xl;
+
+        .project-title {
+          font-size: $font-size-xl;
+          font-weight: $font-weight-bold;
+          color: $text-dark;
+          margin-bottom: $spacing-sm;
+          line-height: 1.3;
+        }
+
+        .project-description {
+          font-size: $font-size-base;
+          color: $medium-gray;
+          line-height: 1.6;
+          margin-bottom: $spacing-lg;
+        }
+
+        .project-tech {
+          display: flex;
+          flex-wrap: wrap;
+          gap: $spacing-xs;
+          margin-bottom: $spacing-lg;
+
+          .tech-tag {
+            padding: $spacing-xs $spacing-sm;
+            background-color: rgba($primary-color, 0.1);
+            color: $primary-color;
+            border-radius: $border-radius-md;
+            font-size: $font-size-sm;
+            font-weight: $font-weight-medium;
+          }
+        }
+
+        .project-links {
+          display: flex;
+          gap: $spacing-md;
+
+          .project-link {
+            padding: $spacing-sm $spacing-lg;
+            border-radius: $border-radius-lg;
+            text-decoration: none;
+            font-weight: $font-weight-semibold;
+            transition: all $transition-fast;
+            display: inline-flex;
+            align-items: center;
+            gap: $spacing-xs;
+            flex: 1;
+            justify-content: center;
+
+            &.btn-primary {
+              background-color: $primary-color;
+              color: $white;
+              border: 2px solid $primary-color;
+
+              &:hover {
+                background-color: darken($primary-color, 10%);
+                border-color: darken($primary-color, 10%);
+                transform: translateY(-2px);
+              }
+            }
+
+            &.btn-outline {
+              background-color: transparent;
+              color: $secondary-color;
+              border: 2px solid $secondary-color;
+
+              &:hover {
+                background-color: $secondary-color;
+                color: $white;
+                transform: translateY(-2px);
+              }
+            }
+          }
+        }
+      }
+
+      .project-stats {
+        padding: $spacing-md $spacing-xl;
+        background-color: $background-neutral;
+        border-top: 1px solid rgba($medium-gray, 0.2);
+
+        .stats-row {
+          display: flex;
+          justify-content: space-between;
+          align-items: center;
+          font-size: $font-size-sm;
+
+          .stat-item {
+            display: flex;
+            align-items: center;
+            gap: $spacing-xs;
+            color: $medium-gray;
+
+            i {
+              color: $primary-color;
+            }
+          }
+        }
+      }
+    }
+  }
+
+  .projects-cta {
+    text-align: center;
+    margin-top: $spacing-4xl;
+
+    .cta-text {
+      font-size: $font-size-lg;
+      color: $medium-gray;
+      margin-bottom: $spacing-lg;
+    }
+
+    .cta-btn {
+      padding: $spacing-md $spacing-2xl;
+      background: linear-gradient(135deg, $primary-color, $accent-color);
+      color: $white;
+      border: none;
+      border-radius: $border-radius-lg;
+      font-weight: $font-weight-semibold;
+      font-size: $font-size-lg;
+      text-decoration: none;
+      transition: all $transition-normal;
+      display: inline-flex;
+      align-items: center;
+      gap: $spacing-sm;
+
+      &:hover {
+        transform: translateY(-3px);
+        box-shadow: $shadow-xl;
+      }
+    }
+  }
+}
+

@@ -1,0 +1,31 @@
+{
+  "name": "portfolio-web-moderno",
+  "version": "1.0.0",
+  "description": "Portfolio web moderno y minimalista para desarrolladores en formación",
+  "main": "index.html",
+  "scripts": {
+    "build-css": "sass scss/style.scss css/style.css --style=compressed",
+    "watch-css": "sass scss/style.scss css/style.css --watch --style=compressed",
+    "serve": "python3 -m http.server 8000",
+    "dev": "npm run watch-css & npm run serve"
+  },
+  "keywords": [
+    "portfolio",
+    "web",
+    "html",
+    "scss",
+    "bootstrap",
+    "responsive",
+    "desarrollador"
+  ],
+  "author": "Arnau Gaussachs",
+  "license": "MIT",
+  "devDependencies": {
+    "sass": "^1.69.0"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/tuusuario/portfolio-web.git"
+  }
+}
+

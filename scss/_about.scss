@@ -1,0 +1,182 @@
+// ===========================================
+// ABOUT SECTION STYLES
+// ===========================================
+
+.about-section {
+  padding: $spacing-xl 0;
+  background-color: $white;
+
+  .section-title {
+    text-align: center;
+    margin-bottom: $spacing-2xl;
+
+    h2 {
+      font-size: $font-size-4xl;
+      font-weight: $font-weight-bold;
+      color: $text-dark;
+      margin-bottom: $spacing-md;
+      position: relative;
+
+      &::after {
+        content: '';
+        position: absolute;
+        bottom: -10px;
+        left: 50%;
+        transform: translateX(-50%);
+        width: 60px;
+        height: 4px;
+        background: linear-gradient(90deg, $primary-color, $accent-color);
+        border-radius: $border-radius-sm;
+      }
+
+      @media (max-width: $breakpoint-md) {
+        font-size: $font-size-3xl;
+      }
+    }
+
+    .section-subtitle {
+      font-size: $font-size-lg;
+      color: $medium-gray;
+      max-width: 600px;
+      margin: 0 auto;
+      line-height: 1.6;
+    }
+  }
+
+  .about-content {
+    .about-text {
+      font-size: $font-size-lg;
+      line-height: 1.8;
+      color: $dark-gray;
+      margin-bottom: $spacing-xl;
+
+      p {
+        margin-bottom: $spacing-lg;
+
+        &:last-child {
+          margin-bottom: 0;
+        }
+      }
+
+      .highlight {
+        color: $primary-color;
+        font-weight: $font-weight-semibold;
+      }
+    }
+
+    .skills-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: $spacing-lg;
+      margin-top: $spacing-xl;
+
+      .skill-item {
+        background-color: $background-neutral;
+        padding: $spacing-lg;
+        border-radius: $border-radius-xl;
+        text-align: center;
+        transition: all $transition-normal;
+        border: 2px solid transparent;
+
+        &:hover {
+          transform: translateY(-5px);
+          box-shadow: $shadow-lg;
+          border-color: rgba($primary-color, 0.2);
+          background-color: $white;
+        }
+
+        .skill-icon {
+          font-size: $font-size-4xl;
+          color: $primary-color;
+          margin-bottom: $spacing-md;
+          display: block;
+        }
+
+        .skill-title {
+          font-size: $font-size-xl;
+          font-weight: $font-weight-semibold;
+          color: $text-dark;
+          margin-bottom: $spacing-sm;
+        }
+
+        .skill-description {
+          font-size: $font-size-base;
+          color: $medium-gray;
+          line-height: 1.6;
+        }
+      }
+    }
+  }
+
+  .about-stats {
+    margin-top: $spacing-4xl;
+    padding: $spacing-xl;
+    background: linear-gradient(135deg, $primary-color, darken($primary-color, 10%));
+    border-radius: $border-radius-2xl;
+    color: $white;
+
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: $spacing-lg;
+      text-align: center;
+
+      .stat-item {
+        .stat-number {
+          font-size: $font-size-4xl;
+          font-weight: $font-weight-bold;
+          display: block;
+          margin-bottom: $spacing-sm;
+        }
+
+        .stat-label {
+          font-size: $font-size-base;
+          opacity: 0.9;
+          font-weight: $font-weight-medium;
+        }
+      }
+    }
+  }
+}
+
+// Sección de habilidades blandas
+.soft-skills {
+  margin-top: $spacing-4xl;
+
+  .soft-skills-title {
+    font-size: $font-size-2xl;
+    font-weight: $font-weight-semibold;
+    color: $text-dark;
+    margin-bottom: $spacing-xl;
+    text-align: center;
+  }
+
+  .soft-skills-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: $spacing-md;
+    justify-content: center;
+
+    .soft-skill-tag {
+      background-color: rgba($accent-color, 0.1);
+      color: $accent-color;
+      padding: $spacing-sm $spacing-lg;
+      border-radius: $border-radius-2xl;
+      font-weight: $font-weight-medium;
+      font-size: $font-size-sm;
+      border: 2px solid rgba($accent-color, 0.2);
+      transition: all $transition-fast;
+
+      &:hover {
+        background-color: $accent-color;
+        color: $white;
+        transform: translateY(-2px);
+      }
+
+      i {
+        margin-right: $spacing-xs;
+      }
+    }
+  }
+}
+
